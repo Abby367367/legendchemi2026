@@ -27,7 +27,9 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 
 #stage{width:100%;max-width:min(1240px,calc((100vh - 230px) * 1.414));margin:0 auto;position:relative}
 #book{margin:0 auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
 #book .page{background:#EEEDE8}
+#book .page{background:#fff;overflow:hidden}
 #book img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#zoom{font-size:14px}
 #loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--sub);font-size:15px}
 #bar{width:min(260px,60vw);height:4px;background:var(--line);border-radius:2px;overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
@@ -62,9 +64,10 @@ button:disabled{opacity:.35;cursor:default}
     <button id="prev" aria-label="이전 쪽">←</button>
     <span id="count">1 / 112</span>
     <button id="next" aria-label="다음 쪽">→</button>
+    <button id="zoom" aria-label="지금 쪽 크게 보기">크게 보기</button>
   </div>
   <div class="years" id="years" aria-label="연도별 바로가기"></div>
-  <p class="hint">쪽 모서리를 끌거나 클릭해서 넘기세요. 키보드 ← → 도 됩니다.</p>
+  <p class="hint">쪽 모서리를 끌거나 클릭해서 넘기세요. 키보드 ← → 도 됩니다. ‘크게 보기’를 누르면 지금 쪽을 확대해서 볼 수 있어요.</p>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
@@ -103,7 +106,8 @@ button:disabled{opacity:.35;cursor:default}
       ltext.textContent = '책을 불러오지 못했어요. 페이지를 새로 고쳐 주세요.';
       return;
     }
-    pf.loadFromImages(srcs);
+    book.insertAdjacentHTML('beforeend', srcs.map((s, k) => `<div class="page"${k === 0 || k === TOTAL - 1 ? ' data-density="hard"' : ''}><img src="${s}" alt="${k + 1}쪽" decoding="async"></div>`).join(''));
+    pf.loadFromHTML(book.querySelectorAll('.page'));
     document.getElementById('loading').remove();
 
     const update = () => {
@@ -126,6 +130,10 @@ button:disabled{opacity:.35;cursor:default}
     update();
 
     prev.addEventListener('click', () => pf.flipPrev());
+    document.getElementById('zoom').addEventListener('click', () => {
+      const i = pf.getCurrentPageIndex();
+      window.open('pages_hd/' + String(i + 1).padStart(3, '0') + '.jpg', '_blank', 'noopener');
+    });
     next.addEventListener('click', () => pf.flipNext());
     years.addEventListener('click', e => {
       const b = e.target.closest('button');

@@ -51,18 +51,18 @@ button:disabled{opacity:.35;cursor:default}
 <body>
 <header>
   <h1>레전드케미 <span>노벨화학상 탐구 문집</span> 2026</h1>
-  <p class="meta">경희고등학교 화학 동아리 · 112쪽</p>
+  <p class="meta">경희고등학교 화학 동아리 · 119쪽</p>
 </header>
 <main>
   <div id="stage">
-    <div id="loading"><span id="ltext">책을 펼치는 중… 0 / 112쪽</span><div id="bar"><i></i></div></div>
+    <div id="loading"><span id="ltext">책을 펼치는 중… 0 / 119쪽</span><div id="bar"><i></i></div></div>
     <div id="book"></div>
   </div>
 </main>
 <footer>
   <div class="nav">
     <button id="prev" aria-label="이전 쪽">←</button>
-    <span id="count">1 / 112</span>
+    <span id="count">1 / 119</span>
     <button id="next" aria-label="다음 쪽">→</button>
     <button id="zoom" aria-label="지금 쪽 크게 보기">크게 보기</button>
   </div>
@@ -72,8 +72,8 @@ button:disabled{opacity:.35;cursor:default}
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 {
-  const TOTAL = 112;
-  const CH = [[1, '표지'], [2, '차례'], [3, '머리말'], [4, '1911'], [9, '1918'], [14, '1921'], [19, '1954'], [26, '1958'], [30, '1964'], [41, '1980'], [50, '1996'], [62, '1997'], [65, '2000'], [70, '2001'], [74, '2015'], [80, '2016'], [84, '2019'], [92, '2023'], [99, '2024'], [104, '2025']];
+  const TOTAL = 119;
+  const CH = [[1, '표지'], [2, '차례'], [3, '머리말'], [4, '1911'], [9, '1918'], [14, '1921'], [19, '1954'], [26, '1958'], [30, '1963'], [35, '1964'], [46, '1980'], [55, '1996'], [69, '1997'], [72, '2000'], [77, '2001'], [81, '2015'], [87, '2016'], [91, '2019'], [99, '2023'], [106, '2024'], [111, '2025']];
   const srcs = Array.from({length: TOTAL}, (_, i) => 'pages/' + String(i + 1).padStart(3, '0') + '.jpg');
   const book = document.getElementById('book');
   const count = document.getElementById('count');
